@@ -3,261 +3,526 @@
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Домашний муравейник</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/sky.min.css" id="theme">
   <style>
-    .reveal .slide-content {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-      padding: 0 40px;
-      height: 100vh;
+    :root {
+      --paper: rgba(255, 252, 246, 0.88);
+      --ink: #2e241a;
+      --accent: #8d4f22;
+      --leaf: #617a3a;
+      --line: rgba(46, 36, 26, 0.12);
+      --shadow: 0 24px 70px rgba(74, 45, 19, 0.12);
+    }
+
+    * {
       box-sizing: border-box;
     }
 
-    .reveal img.slide-image {
-      flex: 0 0 45%;
-      max-width: 45%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    body {
       margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217, 180, 125, 0.4), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(97, 122, 58, 0.18), transparent 28%),
+        linear-gradient(180deg, #f9f4ea 0%, #f2ebdc 100%);
+      min-height: 100vh;
     }
 
-    .reveal .text-content {
-      flex: 1;
-      font-size: 28px;
-      line-height: 1.35;
-      color: #333;
-      text-align: left;
-      max-height: 80vh;
-      overflow-y: visible;
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-copy {
+      padding: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(141, 79, 34, 0.1);
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: clamp(18px, 2.4vw, 24px);
+      line-height: 1.5;
+      max-width: 22em;
+    }
+
+    .actions {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
+      padding: 14px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .reveal .text-content.center {
-      text-align: left;
+    .button:hover {
+      transform: translateY(-2px);
     }
 
-    .reveal h2 {
-      color: #0284c7;
-      font-size: 50px;
-      font-weight: bold;
-      text-transform: none;
-      margin-top: 0;
-      margin-bottom: 20px;
+    .button.primary {
+      background: var(--accent);
+      color: #fffaf3;
+      box-shadow: 0 14px 28px rgba(141, 79, 34, 0.24);
     }
 
-    .reveal ul,
-    .reveal ol {
-      margin-left: 1.2em;
+    .button.secondary {
+      background: rgba(97, 122, 58, 0.12);
+      color: var(--leaf);
+      border: 1px solid rgba(97, 122, 58, 0.18);
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fact {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(46, 36, 26, 0.08);
+    }
+
+    .fact strong {
       display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    .hero-image {
+      overflow: hidden;
+      position: relative;
+      min-height: 340px;
+    }
+
+    .hero-image img {
       width: 100%;
-      text-align: left;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .reveal li {
-      margin-bottom: 12px;
+    .hero-note {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      max-width: 220px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 248, 237, 0.9);
+      border: 1px solid rgba(46, 36, 26, 0.08);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 30px;
+    }
+
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
       font-size: 28px;
     }
 
-    .reveal p {
-      font-size: 28px;
-      line-height: 1.35;
-      margin-bottom: 15px;
+    .card p {
+      margin: 0 0 18px;
+      font-size: 18px;
+      line-height: 1.5;
     }
 
-    /* Reveal scaling fix for flex layout */
-    .reveal .slides {
-      height: 100% !important;
-      width: 100% !important;
-      margin: 0 !important;
-      position: absolute !important;
+    .card a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
     }
 
-    .reveal .slides>section,
-    .reveal .slides>section>section {
-      padding: 0;
+    .gallery {
+      padding: 24px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(46, 36, 26, 0.08);
+      background: #fff;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding: 24px 28px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .materials {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 20px;
+      }
+
+      .hero-copy,
+      .card,
+      .gallery,
+      .footer {
+        padding: 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="reveal">
-    <div class="slides">
-
-      <!-- Slide 1 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_01_title.png" />
-          <div class="text-content">
-            <h2>Поздняков Дмитрий</h2>
-            <p>Доклад «Домашний муравейник»</p>
+  <main class="page">
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">Исследовательский проект 1 класса</div>
+        <h1>Домашний муравейник</h1>
+        <p class="lead">Сайт проекта Дмитрия Позднякова о том, как устроена жизнь муравьёв в домашнем формикарии и что можно узнать, если наблюдать за ними каждый день.</p>
+        <div class="actions">
+          <a class="button primary" href="Презентация.html">Открыть презентацию</a>
+          <a class="button secondary" href="Проект%20Муравьи%20Дима.pdf">Скачать PDF</a>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <strong>24</strong>
+            слайда в презентации
+          </div>
+          <div class="fact">
+            <strong>5-7 мин</strong>
+            длительность выступления
+          </div>
+          <div class="fact">
+            <strong>Все материалы</strong>
+            собраны в одном репозитории
           </div>
         </div>
-      </section>
+      </div>
+      <div class="panel hero-image">
+        <img src="images/slide_16_formicarium.png" alt="Домашний формикарий">
+        <div class="hero-note">Проект объединяет доклад, презентацию, дневник наблюдений, текст выступления и иллюстрации.</div>
+      </div>
+    </section>
 
-      <!-- Slide 2 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_02_intro.png" />
-          <div class="text-content center">
-            <p>Hello everyone. My name is Dima. I am seven years old. I am a student of the first grade. Today I want to
-              tell you about the ants and the formicarium.</p>
+    <section class="materials">
+      <article class="panel card">
+        <h2>Презентация</h2>
+        <p>Интерактивная версия доклада со слайдами и иллюстрациями для защиты проекта.</p>
+        <a href="Презентация.html">Открыть Презентация.html</a>
+      </article>
+
+      <article class="panel card">
+        <h2>Доклад</h2>
+        <p>Основной текст исследовательской работы о домашней муравьиной ферме.</p>
+        <a href="ДОКЛАД_Домашний_муравейник.md">Открыть ДОКЛАД_Домашний_муравейник.md</a>
+      </article>
+
+      <article class="panel card">
+        <h2>Дневник наблюдений</h2>
+        <p>Записи о том, как муравьи едят, работают, делают запасы и ухаживают за фермой.</p>
+        <a href="ДНЕВНИК_наблюдений.md">Открыть ДНЕВНИК_наблюдений.md</a>
+      </article>
+
+      <article class="panel card">
+        <h2>Текст выступления</h2>
+        <p>Подготовленный сценарий для защиты проекта на школьном выступлении.</p>
+        <a href="ТЕКСТ_выступления_для_Димы.md">Открыть ТЕКСТ_выступления_для_Димы.md</a>
+      </article>
+
+      <article class="panel card">
+        <h2>Структура и промпты</h2>
+        <p>Черновики по структуре слайдов, промпты для генерации изображений и материалы подготовки.</p>
+        <a href="ПРЕЗЕНТАЦИЯ_структура_слайдов.md">Открыть структуру слайдов</a>
+      </article>
+
+      <article class="panel card">
+        <h2>PDF-версия</h2>
+        <p>Готовая версия проекта в PDF, которую удобно отправлять или печатать.</p>
+        <a href="Проект%20Муравьи%20Дима.pdf">Открыть Проект Муравьи Дима.pdf</a>
+      </article>
+    </section>
+
+    <section class="panel gallery">
+      <h2 class="section-title">Иллюстрации проекта</h2>
+      <div class="gallery-grid">
+        <img src="images/slide_01_title.png" alt="Титульный слайд">
+        <img src="images/slide_05_roles.png" alt="Роли муравьёв">
+        <img src="images/slide_10_strength.png" alt="Факты о муравьях">
+        <img src="images/slide_11_colony.png" alt="Колония муравьёв">
+        <img src="images/slide_12_queen.png" alt="Муравьиная королева">
+        <img src="images/slide_16_formicarium.png" alt="Формикарий">
+        <img src="images/slide_18_settlement.png" alt="Заселение муравьёв">
+        <img src="images/slide_23_conclusion.png" alt="Выводы проекта">
+      </div>
+    </section>
+
+    <section class="panel footer">
+      Репозиторий ants-project используется как единое хранилище материалов. После каждого push в ветку main сайт публикуется через GitHub Pages автоматически.
+    </section>
+  </main>
+</body>
+
+</html>
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Домашний муравейник</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: rgba(255, 252, 246, 0.88);
+      --ink: #2e241a;
+      --accent: #8d4f22;
+      --accent-soft: #d9b47d;
+      --leaf: #617a3a;
+      --line: rgba(46, 36, 26, 0.12);
+      --shadow: 0 24px 70px rgba(74, 45, 19, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217, 180, 125, 0.4), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(97, 122, 58, 0.18), transparent 28%),
+        linear-gradient(180deg, #f9f4ea 0%, #f2ebdc 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 20px;
+      }
+
+      .hero-copy,
+      .card,
+      .gallery,
+      .footer {
+        padding: 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow">Исследовательский проект 1 класса</div>
+        <h1>Домашний муравейник</h1>
+        <p class="lead">Сайт проекта Дмитрия Позднякова о том, как устроена жизнь муравьёв в домашнем формикарии и что можно узнать, если наблюдать за ними каждый день.</p>
+        <div class="actions">
+          <a class="button primary" href="Презентация.html">Открыть презентацию</a>
+          <a class="button secondary" href="Проект%20Муравьи%20Дима.pdf">Скачать PDF</a>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <strong>24</strong>
+            слайда в презентации
+          </div>
+          <div class="fact">
+            <strong>5-7 мин</strong>
+            длительность выступления
+          </div>
+          <div class="fact">
+            <strong>Все материалы</strong>
+            собраны в одном репозитории
           </div>
         </div>
-      </section>
+      </div>
+      <div class="panel hero-image">
+        <img src="images/slide_16_formicarium.png" alt="Домашний формикарий">
+        <div class="hero-note">Проект объединяет доклад, презентацию, дневник наблюдений, текст выступления и иллюстрации.</div>
+      </div>
+    </section>
 
-      <!-- Slide 3 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_03_working.png" />
-          <div class="text-content center">
-            <p>The ants are really hard-working insects. They work without stopping. They are running, carrying branches
-              and leaves all the time. But what is happening in their house? What do they do?</p>
-          </div>
-        </div>
-      </section>
+    <section class="materials">
+      <article class="panel card">
+        <h2>Презентация</h2>
+        <p>Интерактивная версия доклада со слайдами и иллюстрациями для защиты проекта.</p>
+        <a href="Презентация.html">Открыть Презентация.html</a>
+      </article>
 
-      <!-- Slide 4 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_04_history.png" />
-          <div class="text-content center">
-            <p>Муравьи — одни из самых удивительных существ на нашей планете. Они появились ещё во времена динозавров и
-              до сих пор живут почти везде на Земле.</p>
-          </div>
-        </div>
-      </section>
+      <article class="panel card">
+        <h2>Доклад</h2>
+        <p>Основной текст исследовательской работы о домашней муравьиной ферме.</p>
+        <a href="ДОКЛАД_Домашний_муравейник.md">Открыть ДОКЛАД_Домашний_муравейник.md</a>
+      </article>
 
-      <!-- Slide 5 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_05_roles.png" />
-          <div class="text-content center">
-            <p>У муравьёв есть своя «королева», свои «солдаты» и «рабочие». Целый маленький мир, который очень похож на
-              наш человеческий город.</p>
-          </div>
-        </div>
-      </section>
+      <article class="panel card">
+        <h2>Дневник наблюдений</h2>
+        <p>Записи о том, как муравьи едят, работают, делают запасы и ухаживают за фермой.</p>
+        <a href="ДНЕВНИК_наблюдений.md">Открыть ДНЕВНИК_наблюдений.md</a>
+      </article>
 
-      <!-- Slide 6 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_06_questions.png" />
-          <div class="text-content center">
-            <p>Актуальность моей работы в том, чтобы в домашних условиях ответить себе на вопросы: «А какие они,
-              муравьи?», «Как они живут?», «Как они строят свои дома?», «Какую работу выполняет каждый член семьи?».</p>
-          </div>
-        </div>
-      </section>
+      <article class="panel card">
+        <h2>Текст выступления</h2>
+        <p>Подготовленный сценарий для защиты проекта на школьном выступлении.</p>
+        <a href="ТЕКСТ_выступления_для_Димы.md">Открыть ТЕКСТ_выступления_для_Димы.md</a>
+      </article>
 
-      <!-- Slide 7 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_07_goal.png" />
-          <div class="text-content" style="font-size: 26px;">
-            <p><b>Цель работы:</b> создать правильные условия для жизни муравьёв в городской квартире и изучить, как
-              устроена их семья.</p>
-            <p><b>Гипотеза:</b> Я предполагаю, что если правильно ухаживать за муравьиной фермой, то можно увидеть
-              тайную жизнь муравьёв, которая обычно скрыта под землёй.</p>
-            <p><b>Объект исследования:</b> Домашняя муравьиная ферма (формикарий).</p>
-            <p><b>Практическая значимость:</b> если правильно ухаживать за муравьиной фермой, то можно увидеть тайную
-              жизнь муравьёв, которая обычно скрыта под землёй.</p>
-          </div>
-        </div>
-      </section>
+      <article class="panel card">
+        <h2>Структура и промпты</h2>
+        <p>Черновики по структуре слайдов, промпты для генерации изображений и материалы подготовки.</p>
+        <a href="ПРЕЗЕНТАЦИЯ_структура_слайдов.md">Открыть структуру слайдов</a>
+      </article>
 
-      <!-- Slide 8 -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_08_tasks.png" />
-          <div class="text-content">
-            <p><b>Задачи исследования:</b></p>
-            <ul>
-              <li>1. Узнать из книг и интернета, как живут муравьи</li>
-              <li>2. Правильно заселить муравьиную ферму</li>
-              <li>3. Провести наблюдения: как муравьи едят, работают и общаются</li>
-              <li>4. Научиться ухаживать за своими питомцами</li>
-              <li>5. Сделать выводы и поделиться открытиями</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <article class="panel card">
+        <h2>PDF-версия</h2>
+        <p>Готовая версия проекта в PDF, которую удобно отправлять или печатать.</p>
+        <a href="Проект%20Муравьи%20Дима.pdf">Открыть Проект Муравьи Дима.pdf</a>
+      </article>
+    </section>
 
-      <!-- Slide 9 (Placeholder) -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_09_anatomy.png" />
-          <div class="text-content center">
-            <p>Ants are insects. They have 6 legs, 2 whickers on their head. Ants are the antient insects. Ants appeared
-              on the Earth more than 100 millions years ago.</p>
-          </div>
-        </div>
-      </section>
+    <section class="panel gallery">
+      <h2 class="section-title">Иллюстрации проекта</h2>
+      <div class="gallery-grid">
+        <img src="images/slide_01_title.png" alt="Титульный слайд">
+        <img src="images/slide_05_roles.png" alt="Роли муравьёв">
+        <img src="images/slide_10_strength.png" alt="Факты о муравьях">
+        <img src="images/slide_11_colony.png" alt="Колония муравьёв">
+        <img src="images/slide_12_queen.png" alt="Муравьиная королева">
+        <img src="images/slide_16_formicarium.png" alt="Формикарий">
+        <img src="images/slide_18_settlement.png" alt="Заселение муравьёв">
+        <img src="images/slide_23_conclusion.png" alt="Выводы проекта">
+      </div>
+    </section>
 
-      <!-- Slide 10 (Placeholder) -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_10_strength.png" />
-          <div class="text-content">
-            <p><b>Удивительные факты о муравьях:</b></p>
-            <ul>
-              <li>Муравьи — силачи! Один маленький муравей может поднять груз в 50 раз тяжелее себя. Это как если бы я
-                поднял целый автобус!</li>
-              <li>Муравьи не спят! Они работают днём и ночью, без перерыва.</li>
-              <li>Муравьи — врачи! Если муравей заболел, другие муравьи изолируют его, чтобы болезнь не
-                распространилась.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+    <section class="panel footer">
+      Репозиторий ants-project используется как единое хранилище материалов. После каждого push в ветку main сайт публикуется через GitHub Pages автоматически.
+    </section>
+  </main>
+</body>
 
-      <!-- Slide 11 (Placeholder) -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_11_colony.png" />
-          <div class="text-content center">
-            <p>Муравьи никогда не живут в одиночку. Они живут большими дружными семьями, которые называются колониями. В
-              одной семье может быть от нескольких десятков до миллионов муравьёв!</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 12 (Placeholder) -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_12_queen.png" />
-          <div class="text-content">
-            <p>Муравьиная семья устроена очень строго. У каждого муравья есть своя роль:</p>
-            <p><b>The Queen Ant</b><br>
-              Самая большая и самая главная. Она — мама всех муравьёв в колонии. Королева только сидит в самой глубокой
-              и безопасной комнате и откладывает яйца. Она никогда не выходит наружу. Все остальные муравьи заботятся о
-              ней и кормят её.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 13 (Placeholder) -->
-      <section>
-        <div class="slide-content">
-          <img class="slide-image" src="images/slide_13_workers.png" />
-          <div class="text-content center">
-            <p><b>Workers</b><br>
-              Это самые многочисленные жители муравейника. Они делают всю работу:</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 14 (Placeholder) -->
-      <section>
+</html>
         <div class="slide-content">
           <img class="slide-image" src="images/slide_14_soldiers.png" />
           <div class="text-content center">
